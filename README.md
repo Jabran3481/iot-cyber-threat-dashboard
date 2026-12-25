@@ -1,85 +1,86 @@
-## IoT Cyber Threat Intelligence Dashboard
+# 🛡️ IoT Cyber Threat Intelligence Platform
 
-An interactive Streamlit dashboard for analyzing IoT network traffic, exploring cybersecurity threats, visualizing attack patterns, and identifying anomalous network behavior using machine learning.
+A Streamlit dashboard for exploring and detecting cyber threats in IoT network traffic, built on the RT-IoT2022 dataset.
 
-## Project Overview
+## Features
 
-This project analyzes IoT network traffic using the RT-IoT2022 dataset. It provides interactive visualizations, exploratory data analysis, threat severity analysis, and machine-learning-based anomaly detection.
+- **Overview:** key metrics and traffic mix, with auto-refresh
+- **EDA:** dataset shape, missing values, statistics and attack distribution
+- **Real-Time Traffic:** forward vs. backward packets (simulated from dataset samples)
+- **Threat & Severity:** connections by severity level
+- **AI Detection:** anomaly detection with Isolation Forest
+- **Advanced Analytics:** feature correlation heatmap
+- **Reports:** per-attack summary with CSV download
 
-The dashboard is designed to demonstrate how data analytics and machine learning can support cybersecurity monitoring and threat intelligence.
+<!-- screenshots:start -->
+## Screenshots
 
-## Key Features
+*Threat & Severity, Advanced Analytics, Insights and Reports show the earlier version of the app.*
 
-- **Exploratory Data Analysis:** Dataset overview, missing-value analysis, and descriptive statistics.
-- **Attack Distribution:** Visual analysis of different IoT attack categories.
-- **Network Traffic Monitoring:** Interactive traffic visualizations.
-- **Threat Severity Analysis:** Categorization and visualization of threat severity.
-- **AI-Based Anomaly Detection:** Isolation Forest for identifying unusual network behavior.
-- **Advanced Analytics:** Correlation analysis of network traffic features.
-- **Threat Intelligence Reports:** Generate and download summarized CSV reports.
+### Overview
+![Overview](screenshots/overview.png)
 
-## Technologies Used
+### Theme & Objectives
+![Theme & Objectives](screenshots/theme-objectives.png)
 
-- Python
-- Streamlit
-- Pandas
-- NumPy
-- Plotly
-- Scikit-learn
-- Isolation Forest
-- K-Means (imported in the application)
+### EDA
+![EDA](screenshots/eda.png)
 
-## Dataset
+### Real-Time Traffic
+![Real-Time Traffic](screenshots/real-time-traffic.png)
 
-**RT-IoT2022 Dataset**
+### Threat & Severity
+![Threat & Severity](screenshots/threat-severity.png)
 
-Source: UCI Machine Learning Repository.
+### AI Detection
+![AI Detection](screenshots/ai-detection.png)
 
-The dataset contains IoT network traffic records and attack categories used for cybersecurity analysis.
+### Advanced Analytics
+![Advanced Analytics](screenshots/advanced-analytics.png)
 
-## Installation and Setup
+### Insights
+![Insights](screenshots/insights.png)
 
-1. Clone the repository:
+### Reports
+![Reports](screenshots/reports.png)
+<!-- screenshots:end -->
 
-   ```bash
-   git clone https://github.com/Jabran3481/iot-cyber-threat-dashboard.git
-   ```
+## Dataset overview
 
-2. Navigate to the project directory:
+![Records per traffic type](assets/attack_distribution.png)
 
-   ```bash
-   cd iot-cyber-threat-dashboard
-   ```
+123,117 records and 85 columns. Source: B. S. Sharmila and R. Nagapadma, *RT-IoT2022*, UCI Machine Learning Repository, [DOI 10.24432/C5P338](https://doi.org/10.24432/C5P338), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The copy in `data/` is gzip-compressed.
 
-3. Install dependencies:
+## Run locally
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+git clone https://github.com/YOUR-USERNAME/iot-cyber-threat-dashboard.git
+cd iot-cyber-threat-dashboard
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-4. Extract the dataset and place `RT_IOT2022.csv` in the project directory, as expected by the application.
+## Project structure
 
-5. Run the dashboard:
+```
+app.py               Dashboard
+data/                Compressed dataset
+assets/              README chart
+scripts/             Screenshot and chart generators
+requirements.txt     Dependencies
+```
 
-   ```bash
-   streamlit run app4.py
-   ```
+## Severity levels
 
-## Machine Learning Approach
+Assigned by this project, not part of the dataset: 1 normal traffic, 2 Nmap scans, 4 ARP poisoning and SSH brute force, 5 DoS and DDoS.
 
-The project uses the Isolation Forest algorithm to identify anomalous network traffic based on selected traffic features, including flow duration and forward/backward packet counts.
+## Limitations
 
-StandardScaler is used for feature scaling before anomaly detection.
+- "Live" traffic is random sampling from a static dataset. The Attack Intensity slider scales packet counts, including those of normal traffic.
+- Isolation Forest is unsupervised with a fixed 6% anomaly rate, and its accuracy has not been evaluated against the labels.
 
-## Project Objective
+## License
 
-To demonstrate the application of data analytics, interactive visualization, and machine learning techniques in understanding IoT network traffic and identifying potentially suspicious patterns.
-
-## Author
-
-**Muhammad Jabran**
-
-BS Mathematics (Data Science)  
-Namal University, Mianwali
-
-GitHub: https://github.com/Jabran3481
+Code: MIT (see `LICENSE`). Dataset: CC BY 4.0.
